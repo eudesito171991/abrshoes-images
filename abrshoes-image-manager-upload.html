@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#111318" />
+  <title>ABR Shoes · Image Manager</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0d0f13;--panel:#151922;--panel2:#1b202b;--line:#2a3140;--muted:#9aa4b5;--text:#f5f7fb;--accent:#d9ff57;--accentText:#171b0b;--danger:#ff8585}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#263044 0%,transparent 60%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    .wrap{max-width:1240px;margin:auto;padding:34px 22px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:32px}.brand{display:flex;align-items:center;gap:13px}.logo{width:46px;height:46px;border-radius:14px;background:var(--accent);color:var(--accentText);display:grid;place-items:center;font-weight:950;letter-spacing:-2px;font-size:17px}.brand h1{font-size:17px;margin:0;letter-spacing:.08em}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.repo{color:#cbd3df;text-decoration:none;border:1px solid var(--line);padding:9px 13px;border-radius:10px;font-size:12px}.repo:hover{border-color:var(--accent);color:var(--accent)}
+    .hero{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:22px}.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.hero h2{font-size:clamp(30px,5vw,48px);line-height:1.04;letter-spacing:-.045em;margin:8px 0}.hero p{color:var(--muted);margin:0;max-width:580px}.stats{display:flex;gap:10px;flex-wrap:wrap}.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 16px;min-width:105px}.stat strong{display:block;font-size:22px}.stat span{font-size:11px;color:var(--muted)}
+    .toolbar,.upload{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:16px;margin:24px 0 18px}.search{flex:1;min-width:210px;position:relative}.search input{width:100%;background:#0e1219;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:12px 14px 12px 40px;outline:none;font:inherit}.search input:focus,input[type=password]:focus{border-color:var(--accent)}.search:before{content:'⌕';position:absolute;left:14px;top:7px;font-size:24px;color:var(--muted)}
+    button,.filelabel{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:11px 15px;font-weight:750}.primary{background:var(--accent);color:var(--accentText)}.secondary,.filelabel{background:var(--panel2);color:var(--text);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}.status{font-size:12px;color:var(--muted);margin:0 2px 18px;min-height:18px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:15px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden;min-width:0;transition:transform .18s,border-color .18s}.card:hover{transform:translateY(-2px);border-color:#536078}.thumb{height:190px;background:#0a0d12;display:grid;place-items:center;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:contain}.broken{color:var(--muted);font-size:12px}.info{padding:13px}.filename{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:5px}.path{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:12px}.actions{display:flex;gap:8px}.actions button{flex:1;padding:9px 8px;font-size:12px}.empty{grid-column:1/-1;text-align:center;padding:54px 20px;border:1px dashed var(--line);border-radius:16px;color:var(--muted)}.footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:11px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--accent);color:var(--accentText);padding:11px 16px;border-radius:11px;font-weight:800;font-size:13px;transition:.2s;box-shadow:0 8px 30px #0008}.toast.show{opacity:1;transform:translate(-50%,0)}
+    .upload{display:block;padding:18px}.uploadhead{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.upload h3{margin:0;font-size:16px}.upload p,.hint{color:var(--muted);font-size:12px;margin:5px 0 12px}.uploadcontrols{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.upload input[type=password]{background:#0e1219;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 12px;min-width:240px;max-width:100%;font:inherit}.upload input[type=file]{display:none}.selected{font-size:12px;color:var(--muted)}.warning{color:#ffd58a}.progress{height:6px;background:#0e1219;border-radius:20px;overflow:hidden;margin-top:12px;display:none}.progressbar{height:100%;width:0;background:var(--accent);transition:width .2s}
+    @media(max-width:650px){.wrap{padding:22px 14px 40px}.top{align-items:flex-start}.repo{font-size:0}.repo:after{content:'GitHub ↗';font-size:12px}.hero{display:block}.stats{margin-top:18px}.stat{flex:1}.toolbar{padding:10px}.thumb{height:165px}.upload input[type=password]{min-width:100%;width:100%}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="brand"><div class="logo">ABR</div><div><h1>ABR SHOES</h1><p>IMAGE LIBRARY · MANAGER</p></div></div>
+      <a class="repo" href="https://github.com/eudesito171991/abrshoes-images" target="_blank" rel="noopener">Open GitHub repository ↗</a>
+    </header>
+    <section class="hero">
+      <div><div class="eyebrow">Your image workspace</div><h2>Every image.<br>One clean link.</h2><p>Browse your GitHub image library, upload new product photos, preview them, and copy direct links from your own domain.</p></div>
+      <div class="stats"><div class="stat"><strong id="count">—</strong><span>IMAGES</span></div><div class="stat"><strong id="updated">—</strong><span>LAST REFRESH</span></div></div>
+    </section>
+
+    <section class="upload">
+      <div class="uploadhead"><h3>Upload new images</h3><span class="hint">Files are uploaded directly to your GitHub repository.</span></div>
+      <p>First create a GitHub Fine-grained Personal Access Token with access to this repository and <b>Contents: Read and write</b>. Paste it here when you upload.</p>
+      <div class="uploadcontrols">
+        <label class="filelabel" for="files">＋ Choose images</label>
+        <input id="files" type="file" accept="image/*" multiple />
+        <span class="selected" id="selected">No files selected</span>
+      </div>
+      <div class="uploadcontrols" style="margin-top:12px">
+        <input id="token" type="password" autocomplete="off" placeholder="Paste GitHub token (not saved)" aria-label="GitHub token" />
+        <button class="primary" id="uploadBtn" disabled>Upload images</button>
+        <button class="secondary" id="clearToken" type="button">Clear token</button>
+      </div>
+      <p class="hint warning">Security: use a repository-only token with an expiration date. This page keeps it in memory only and clears it when you reload or close the tab. Never paste your token into GitHub files or share it with anyone.</p>
+      <div class="progress" id="progress"><div class="progressbar" id="progressbar"></div></div>
+      <p class="status" id="uploadStatus" aria-live="polite"></p>
+    </section>
+
+    <section class="toolbar">
+      <div class="search"><input id="search" type="search" placeholder="Search images by filename…" autocomplete="off" /></div>
+      <button class="secondary" id="refresh">↻ Refresh</button>
+      <button class="primary" id="copyAll" disabled>Copy all links</button>
+    </section>
+    <p class="status" id="status" aria-live="polite">Loading images from GitHub…</p>
+    <section class="grid" id="grid" aria-live="polite"></section>
+    <footer class="footer"><span>Images are read from the public GitHub repository.</span><span>ABRSHOES.COM · Image Manager</span></footer>
+  </main>
+  <div class="toast" id="toast">Copied!</div>
+<script>
+(() => {
+  const OWNER = 'eudesito171991';
+  const REPO = 'abrshoes-images';
+  const BRANCH = 'main';
+  const IMAGE_DOMAIN = 'https://images.abrshoes.com/';
+  const API = `https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`;
+  const extensions = /\.(avif|gif|jpe?g|png|webp|bmp|svg)$/i;
+  const grid = document.getElementById('grid');
+  const status = document.getElementById('status');
+  const search = document.getElementById('search');
+  const count = document.getElementById('count');
+  const updated = document.getElementById('updated');
+  const copyAll = document.getElementById('copyAll');
+  const refresh = document.getElementById('refresh');
+  const filesInput = document.getElementById('files');
+  const tokenInput = document.getElementById('token');
+  const uploadBtn = document.getElementById('uploadBtn');
+  const uploadStatus = document.getElementById('uploadStatus');
+  const selected = document.getElementById('selected');
+  const progress = document.getElementById('progress');
+  const progressbar = document.getElementById('progressbar');
+  let images = [];
+  let selectedFiles = [];
+  const urlFor = path => IMAGE_DOMAIN + path.split('/').map(encodeURIComponent).join('/');
+  function toast(message){const el=document.getElementById('toast');el.textContent=message;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800)}
+  async function copy(text){try{await navigator.clipboard.writeText(text);toast('Link copied to clipboard')}catch(e){const area=document.createElement('textarea');area.value=text;document.body.appendChild(area);area.select();document.execCommand('copy');area.remove();toast('Link copied')}}
+  function render(){
+    const q=search.value.trim().toLowerCase();
+    const visible=images.filter(x=>x.path.toLowerCase().includes(q));
+    grid.innerHTML='';
+    if(!visible.length){grid.innerHTML=`<div class="empty">${images.length?'No images match your search.':'No images found in the repository yet.'}</div>`;return}
+    const frag=document.createDocumentFragment();
+    visible.forEach(item=>{
+      const url=urlFor(item.path);
+      const card=document.createElement('article');card.className='card';
+      const thumb=document.createElement('div');thumb.className='thumb';
+      const img=document.createElement('img');img.loading='lazy';img.alt=item.path.split('/').pop();img.src=url;
+      img.onerror=()=>{thumb.innerHTML='<span class="broken">Preview unavailable</span>'};thumb.appendChild(img);
+      const info=document.createElement('div');info.className='info';
+      const filename=document.createElement('div');filename.className='filename';filename.textContent=item.path.split('/').pop();filename.title=item.path;
+      const path=document.createElement('div');path.className='path';path.textContent=item.path;
+      const actions=document.createElement('div');actions.className='actions';
+      const copyBtn=document.createElement('button');copyBtn.className='primary';copyBtn.textContent='Copy link';copyBtn.addEventListener('click',()=>copy(url));
+      const openBtn=document.createElement('button');openBtn.className='secondary';openBtn.textContent='Open image';openBtn.addEventListener('click',()=>window.open(url,'_blank','noopener'));
+      actions.append(copyBtn,openBtn);info.append(filename,path,actions);card.append(thumb,info);frag.appendChild(card);
+    });
+    grid.appendChild(frag);
+  }
+  async function load(){
+    refresh.disabled=true;copyAll.disabled=true;status.textContent='Loading image list from GitHub…';
+    try{
+      const response=await fetch(API,{headers:{'Accept':'application/vnd.github+json'}});
+      if(!response.ok){if(response.status===404)throw new Error('Repository or branch not found. Check that the repository is public and the branch is main.');if(response.status===403)throw new Error('GitHub API rate limit reached. Wait a little, then refresh.');throw new Error(`GitHub returned ${response.status}.`)}
+      const data=await response.json();
+      if(data.truncated)throw new Error('GitHub returned a truncated file list. Try organizing the repository into fewer files or folders.');
+      images=(data.tree||[]).filter(x=>x.type==='blob'&&extensions.test(x.path)&&!x.path.split('/').some(part=>part.startsWith('.'))).sort((a,b)=>a.path.localeCompare(b.path));
+      count.textContent=images.length;updated.textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});copyAll.disabled=images.length===0;
+      status.textContent=`${images.length} image${images.length===1?'':'s'} found · Source: ${OWNER}/${REPO} · ${BRANCH}`;render();
+    }catch(err){status.textContent=err.message;grid.innerHTML='<div class="empty">Could not load images. Check your connection and repository settings, then try Refresh.</div>';count.textContent='—'}
+    finally{refresh.disabled=false}
+  }
+  function bytesToBase64(buffer){
+    const bytes=new Uint8Array(buffer);let binary='';const chunk=0x8000;
+    for(let i=0;i<bytes.length;i+=chunk)binary+=String.fromCharCode(...bytes.subarray(i,i+chunk));
+    return btoa(binary);
+  }
+  function safeName(name){return name.normalize('NFKD').replace(/[^\w.\-() ]/g,'_').replace(/\s+/g,' ').trim()||'image';}
+  async function uploadOne(file, token){
+    const content=bytesToBase64(await file.arrayBuffer());
+    const path=safeName(file.name);
+    const endpoint=`https://api.github.com/repos/${OWNER}/${REPO}/contents/${path.split('/').map(encodeURIComponent).join('/')}`;
+    const response=await fetch(endpoint,{
+      method:'PUT',
+      headers:{'Accept':'application/vnd.github+json','Authorization':`Bearer ${token}`,'X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'},
+      body:JSON.stringify({message:`Upload image: ${path}`,content,branch:BRANCH})
+    });
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok){
+      if(response.status===401||response.status===403)throw new Error('GitHub refused the token. Check its repository access and Contents read/write permission.');
+      if(response.status===422)throw new Error(`"${path}" may already exist. Rename the file and try again.`);
+      throw new Error(result.message||`Upload failed (${response.status})`);
+    }
+    return path;
+  }
+  filesInput.addEventListener('change',()=>{
+    selectedFiles=Array.from(filesInput.files||[]);
+    selected.textContent=selectedFiles.length?`${selectedFiles.length} file(s) selected`:'No files selected';
+    uploadBtn.disabled=!selectedFiles.length;
+  });
+  document.getElementById('clearToken').addEventListener('click',()=>{tokenInput.value='';toast('Token cleared')});
+  uploadBtn.addEventListener('click',async()=>{
+    const token=tokenInput.value.trim();
+    if(!token){uploadStatus.textContent='Paste your GitHub token first.';tokenInput.focus();return}
+    if(!selectedFiles.length){uploadStatus.textContent='Choose at least one image.';return}
+    if(selectedFiles.some(f=>!f.type.startsWith('image/'))){uploadStatus.textContent='Only image files are allowed.';return}
+    if(selectedFiles.some(f=>f.size>20*1024*1024)){uploadStatus.textContent='Each image must be 20 MB or smaller for this uploader.';return}
+    uploadBtn.disabled=true;progress.style.display='block';progressbar.style.width='0%';
+    const uploaded=[];let errors=[];
+    for(let i=0;i<selectedFiles.length;i++){
+      try{const path=await uploadOne(selectedFiles[i],token);uploaded.push(path)}
+      catch(err){errors.push(`${selectedFiles[i].name}: ${err.message}`)}
+      progressbar.style.width=`${Math.round((i+1)/selectedFiles.length*100)}%`;
+      uploadStatus.textContent=`Processed ${i+1} of ${selectedFiles.length}…`;
+    }
+    tokenInput.value='';
+    filesInput.value='';selectedFiles=[];selected.textContent='No files selected';
+    uploadStatus.textContent=`Uploaded ${uploaded.length} of ${uploaded.length+errors.length} image(s).`+(errors.length?' Errors: '+errors.join(' | '):' Refreshing image list…');
+    uploadBtn.disabled=true;
+    await load();
+    if(uploaded.length)toast(`${uploaded.length} image(s) uploaded`);
+  });
+  search.addEventListener('input',render);refresh.addEventListener('click',load);
+  copyAll.addEventListener('click',()=>{const q=search.value.trim().toLowerCase();const visible=images.filter(x=>x.path.toLowerCase().includes(q));copy(visible.map(x=>urlFor(x.path)).join('\n'))});
+  load();
+})();
+</script>
+</body>
+</html>
